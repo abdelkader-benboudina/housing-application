@@ -1,0 +1,46 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model CitizenApplication {
+  id                 String             @id @default(uuid())
+  nin                String             @unique @db.VarChar(20)
+  firstName          String             @db.VarChar(50) @map("first_name")
+  lastName           String             @db.VarChar(50) @map("last_name")
+  email              String             @unique @db.VarChar(100)
+  phoneNumber        String             @db.VarChar(20) @map("phone_number")
+  gender             String             @db.VarChar(20)
+  birthDate          DateTime           @db.Date @map("birth_date")
+  birthPlace         String             @db.VarChar(100) @map("birth_place")
+  maritalStatus      MaritalStatus      @map("marital_status")
+  childrenCount      Int                @default(0) @map("children_count")
+  spouseNin          String?            @db.VarChar(20) @map("spouse_nin")
+  housingFileNumber  String             @unique @db.VarChar(50) @map("housing_file_number")
+  housingDepositDate DateTime           @db.Date @map("housing_deposit_date")
+  state              String             @db.VarChar(50)
+  municipality       String             @db.VarChar(50)
+  verificationStatus VerificationStatus @default(PENDING) @map("verification_status")
+  matchNotes         String?            @db.Text @map("match_notes")
+  createdAt          DateTime           @default(now()) @map("created_at")
+
+  @@map("citizen_applications")
+}
+
+enum MaritalStatus {
+  SINGLE
+  MARRIED
+  WIDOWED
+  DIVORCED
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  FLAGGED
+}
