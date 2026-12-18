@@ -48,6 +48,12 @@ export default function RegisterPage() {
     setFormData({ ...formData, childrenCount: value });
   };
 
+  
+  const handleHousingFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/\D/g, '');
+    setFormData({ ...formData, housingFileNumber: value });
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     
@@ -290,14 +296,20 @@ export default function RegisterPage() {
             {/* 10. مكان الميلاد */}
             <div>
               <label className="block text-xs font-medium text-gray-200 mb-1">مكان الميلاد</label>
-              <input
-                type="text"
+              <select
                 name="birthPlace"
                 value={formData.birthPlace}
                 onChange={handleChange}
-                className="w-full p-2.5 bg-black/40 border border-white/15 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 transition text-xs"
-                placeholder="أدخل مكان الميلاد"
-              />
+                className="w-full p-2.5 bg-gray-900/90 border border-white/15 rounded-xl text-white focus:outline-none focus:border-emerald-400 transition text-xs"
+              >
+                <option value="" className="bg-gray-900">اختر ولاية الميلاد</option>
+                {Object.keys(algeriaRegions).map((st) => (
+                  <option key={st} value={st} className="bg-gray-900">
+                    {st}
+                  </option>
+                ))}
+              </select>
+
             </div>
 
             {/* 11. الحالة الاجتماعية */}
@@ -353,15 +365,15 @@ export default function RegisterPage() {
             )}
 
             {/* 14. رقم ملف السكن */}
-            <div>
+          <div>
               <label className="block text-xs font-medium text-gray-200 mb-1">رقم ملف السكن</label>
               <input
                 type="text"
                 name="housingFileNumber"
                 value={formData.housingFileNumber}
-                onChange={handleChange}
+                onChange={handleHousingFileChange} // <-- التعديل هنا
                 className="w-full p-2.5 bg-black/40 border border-white/15 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 transition text-xs"
-                placeholder="رقم الملف"
+                placeholder="أدخل رقم الملف "
               />
             </div>
 
